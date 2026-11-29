@@ -15,26 +15,26 @@ const char *Attributes_name(enum Attributes value) {
     }
 }
 
-struct character {
+typedef struct Character {
     // Attributes
     int attributeScore[6];
     int attributeLevelModifier[6];
     int attributeModifier[6];
     int attributeCheckBonus[6];
     int level;
-};
+} TCharacter;
 
 int roll(int, int);
-void rollAttributeScore(struct character *);
-void setAttributeLevelModifier(struct character *);
-void setAttributeModifier(struct character *);
-void setAttributeCheckBonus(struct character *);
-void characterSheet(struct character *);
+void rollAttributeScore(TCharacter *);
+void setAttributeLevelModifier(TCharacter *);
+void setAttributeModifier(TCharacter *);
+void setAttributeCheckBonus(TCharacter *);
+void characterSheet(TCharacter *);
 
 int main(void) {
     srand(time(NULL));
-    struct character PC1; //player character 1
-    struct character *pPC1 = &PC1;
+    TCharacter PC1; //player character 1
+    TCharacter *pPC1 = &PC1;
     // roll 3d6 for each attribute score
     rollAttributeScore(pPC1);
     setAttributeLevelModifier(pPC1);
@@ -52,7 +52,7 @@ int roll(int rolls, int die) {
     return sum;
 }
 
-void rollAttributeScore(struct character *PC) {
+void rollAttributeScore(TCharacter *PC) {
     printf("Rolling Attributes\n");
     PC->attributeScore[STR] = roll(3, 6);
     PC->attributeScore[DEX] = roll(3, 6);
@@ -60,10 +60,9 @@ void rollAttributeScore(struct character *PC) {
     PC->attributeScore[INT] = roll(3, 6);
     PC->attributeScore[WIS] = roll(3, 6);
     PC->attributeScore[CHA] = roll(3, 6);
-
 }
 
-void setAttributeLevelModifier(struct character *PC) {
+void setAttributeLevelModifier(TCharacter *PC) {
     // assign level 1
     PC->level = 1; // to be put into its own function
     // assign primary and secondary attr. modifiers based on level
@@ -86,7 +85,7 @@ void setAttributeLevelModifier(struct character *PC) {
     }
 }
 
-void setAttributeModifier(struct character *PC) {
+void setAttributeModifier(TCharacter *PC) {
     for (int a = STR; a <= CHA; a++) {
         switch (PC->attributeScore[a]) {
             case 1:
@@ -125,14 +124,14 @@ void setAttributeModifier(struct character *PC) {
     }
 }
 
-void setAttributeCheckBonus(struct character *PC) {
+void setAttributeCheckBonus(TCharacter *PC) {
     for (int a = STR; a <= CHA; a++) {
         PC->attributeCheckBonus[a] = PC->attributeModifier[a] + PC->attributeLevelModifier[a];
     }
 }
 
 
-void characterSheet(struct character *PC) {
+void characterSheet(TCharacter *PC) {
     printf("Character Sheet\n");
     printf("Level = %d\n", PC->level);
     for (int a = STR; a <= CHA; a++) {
