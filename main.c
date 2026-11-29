@@ -1,5 +1,7 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 enum Attributes {STR, DEX, CON, INT, WIS, CHA};
@@ -13,6 +15,15 @@ const char *Attributes_name(enum Attributes value) {
         case CHA:    return "CHA";
         default:     return "Unknown";
     }
+}
+int Attributes_value(char *name) {
+    for (int i = STR; i <= CHA; i++) {
+        if (strcmp(name, Attributes_name(i)) == 0) {
+            return i;
+        }
+    }
+    printf("Error: Attribute '%s' not found\n", name);
+    return -1;
 }
 
 typedef struct Character {
@@ -29,6 +40,7 @@ void rollAttributeScore(TCharacter *);
 void setAttributeLevelModifier(TCharacter *);
 void setAttributeModifier(TCharacter *);
 void setAttributeCheckBonus(TCharacter *);
+bool attributeCheck(TCharacter *,char *, int);
 void characterSheet(TCharacter *);
 
 int main(void) {
@@ -41,6 +53,8 @@ int main(void) {
     setAttributeModifier(pPC1);
     setAttributeCheckBonus(pPC1);
     characterSheet(pPC1);
+    attributeCheck(pPC1, "STR", 15);
+
     return 0;
 }
 
@@ -130,11 +144,27 @@ void setAttributeCheckBonus(TCharacter *PC) {
     }
 }
 
+bool attributeCheck(TCharacter *PC, char *attribute,  int difficultyClass) {
+    int a = Attributes_value(attribute);
+    int check_roll = roll(1,20);
+    int check = check_roll + PC->attributeScore[a];
+    if (check >= difficultyClass) {
+        printf("You rolled %d (%d+%d) and WON a %s check against %d",
+            check, check_roll, PC->attributeScore[a], attribute, difficultyClass);
+        return true;
+    } else {
+        printf("You rolled %d (%d+%d) and LOST a %s check against %d",
+            check, check_roll, PC->attributeScore[a], attribute, difficultyClass);
+        return false;
+    }
+}
 
 void characterSheet(TCharacter *PC) {
     printf("Character Sheet\n");
     printf("Level = %d\n", PC->level);
     for (int a = STR; a <= CHA; a++) {
-        printf("%s check bonus = %d = [mod: %d (score: %d)] + [level mod:%d]\n",Attributes_name(a), PC->attributeCheckBonus[a], PC->attributeModifier[a], PC->attributeScore[a], PC->attributeLevelModifier[a]);
+        printf("%s check bonus = %d = [mod: %d (score: %d)] + [level mod:%d]\n",
+            Attributes_name(a), PC->attributeCheckBonus[a], PC->attributeModifier[a],
+            PC->attributeScore[a], PC->attributeLevelModifier[a]);
     }
 }
