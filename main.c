@@ -4,6 +4,9 @@
 #include <string.h>
 #include <time.h>
 
+# define INV_SIZE 60
+# define CH_MAX 10
+
 enum Attributes {STR, DEX, CON, INT, WIS, CHA};
 const char *Attributes_name(enum Attributes value) {
     switch (value) {
@@ -32,6 +35,10 @@ typedef struct Character {
     int attributeLevelModifier[6];
     int attributeModifier[6];
     int attributeCheckBonus[6];
+    int inventory[INV_SIZE];
+    int standard_inventory;
+    int encumbering_inventory;
+    int unencumbering_inventory;
     int level;
 } TCharacter;
 
@@ -42,18 +49,19 @@ void setAttributeModifier(TCharacter *);
 void setAttributeCheckBonus(TCharacter *);
 bool attributeCheck(TCharacter *,char *, int);
 void characterSheet(TCharacter *);
+void setInventory(TCharacter *);
+TCharacter createCharacter();
 
 int main(void) {
     srand(time(NULL));
-    TCharacter PC1; //player character 1
-    TCharacter *pPC1 = &PC1;
-    // roll 3d6 for each attribute score
-    rollAttributeScore(pPC1);
-    setAttributeLevelModifier(pPC1);
-    setAttributeModifier(pPC1);
-    setAttributeCheckBonus(pPC1);
-    characterSheet(pPC1);
-    attributeCheck(pPC1, "STR", 15);
+    TCharacter character[CH_MAX];
+    character[0] = createCharacter();
+    character[1] = createCharacter();
+
+    characterSheet(&character[0]);
+    attributeCheck(&character[0], "STR", 15);
+    characterSheet(&character[1]);
+    attributeCheck(&character[1], "DEX", 15);
 
     return 0;
 }
@@ -144,17 +152,20 @@ void setAttributeCheckBonus(TCharacter *PC) {
     }
 }
 
+// todo: contested attribute check
+// critical rolls
+// advantage & disadvantage
 bool attributeCheck(TCharacter *PC, char *attribute,  int difficultyClass) {
     int a = Attributes_value(attribute);
     int check_roll = roll(1,20);
-    int check = check_roll + PC->attributeScore[a];
+    int check = check_roll + PC->attributeCheckBonus[a];
     if (check >= difficultyClass) {
-        printf("You rolled %d (%d+%d) and WON a %s check against %d",
-            check, check_roll, PC->attributeScore[a], attribute, difficultyClass);
+        printf("You rolled %d (%d+%d) and WON a %s check against %d\n",
+            check, check_roll, PC->attributeCheckBonus[a], attribute, difficultyClass);
         return true;
     } else {
-        printf("You rolled %d (%d+%d) and LOST a %s check against %d",
-            check, check_roll, PC->attributeScore[a], attribute, difficultyClass);
+        printf("You rolled %d (%d+%d) and LOST a %s check against %d\n",
+            check, check_roll, PC->attributeCheckBonus[a], attribute, difficultyClass);
         return false;
     }
 }
@@ -167,4 +178,21 @@ void characterSheet(TCharacter *PC) {
             Attributes_name(a), PC->attributeCheckBonus[a], PC->attributeModifier[a],
             PC->attributeScore[a], PC->attributeLevelModifier[a]);
     }
+}
+
+void setInventory(TCharacter *PC) {
+    PC->standard_inventory = PC->attributeCheckBonus[STR] + 10;
+    PC->encumbering_inventory = 0;
+    PC->unencumbering_inventory = 0;
+}
+
+TCharacter createCharacter() {
+    TCharacter ch;
+    TCharacter *Pch = &ch;
+    rollAttributeScore(Pch);
+    setAttributeLevelModifier(Pch);
+    setAttributeModifier(Pch);
+    setAttributeCheckBonus(Pch);
+    setInventory(Pch);
+    return ch;
 }
