@@ -3,4 +3,10 @@ project(FIRG C)
 
 set(CMAKE_C_STANDARD 11)
 
-add_executable(FIRG main.c)
+add_executable(FIRG
+        main.c
+        dice.c
+        dice.h
+        character.c
+        character.h
+)
