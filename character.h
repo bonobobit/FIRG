@@ -19,6 +19,7 @@ typedef struct Character {
     int encumbering_inventory;
     int unencumbering_inventory;
     int level;
+    int experience;
     int arcane_spells_per_day;
     int used_arcane_spells;
     int divine_spells_per_day;
@@ -28,13 +29,17 @@ typedef struct Character {
 const char *Attributes_name(enum Attributes);
 int Attributes_value(char *);
 
+// funcs with "set" are used for both creating and updating
+// funcs with either "create" or "update" are used at character creation and at level-up respectively
 void rollAttributeScore(TCharacter *);
-void setAttributeLevelModifier(TCharacter *);
+void createAttributeLevelModifier(TCharacter *);
+void updateAttributeLevelModifier(TCharacter *);
 void setAttributeModifier(TCharacter *);
 void setAttributeCheckBonus(TCharacter *);
-bool attributeCheck(TCharacter *,char *, int);
+bool attributeCheck(TCharacter *,char *, int); //change to performAttributeCheck ?
 void characterSheet(TCharacter *);
 void setInventory(TCharacter *);
+void earnExperience(TCharacter *, int);
 TCharacter createCharacter();
 
 #endif //FIRG_CHARACTER_H

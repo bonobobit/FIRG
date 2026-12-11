@@ -35,10 +35,9 @@ void rollAttributeScore(TCharacter *PC) {
     PC->attributeScore[CHA] = roll(3, 6);
 }
 
-void setAttributeLevelModifier(TCharacter *PC) {
+void createAttributeLevelModifier(TCharacter *PC) {
     // assign level 1
     PC->level = 1; // to be put into its own function
-    // assign primary and secondary attr. modifiers based on level
     printf("Choose primary attributes,\n");
     printf("STR = %d\n", STR+1);
     printf("DEX = %d\n", DEX+1);
@@ -51,6 +50,10 @@ void setAttributeLevelModifier(TCharacter *PC) {
     scanf("%d %d", &attr1, &attr2);
     PC->primary[0] = attr1-1;
     PC->primary[1] = attr2-1;
+    updateAttributeLevelModifier(PC);
+}
+
+void updateAttributeLevelModifier(TCharacter *PC) {
     for (int i = STR; i <= CHA; i++) {
         if (i == (PC->primary[0]) || i == (PC->primary[1])) {
             PC->attributeLevelModifier[i] = PC->level;
@@ -145,14 +148,78 @@ void setInventory(TCharacter *PC) {
 }
 
 void setHitPoints(TCharacter *PC) {
+    PC->hitPoints = 0;
     hitDice(PC);
 }
+
+void levelup(TCharacter *PC) {
+    PC->level += 1;
+    puts("Level Up!");
+    hitDice(PC);
+    updateAttributeLevelModifier(PC);
+    setAttributeCheckBonus(PC);
+    characterSheet(PC);
+}
+
+void earnExperience(TCharacter *PC, int amount) {
+    PC->experience += amount;
+    switch (PC->level) {
+        case 1:
+            if (PC->experience >= 2000) {
+                levelup(PC);
+            } else
+                break;
+        case 2:
+            if (PC->experience >= 4000) {
+                levelup(PC);
+            } else
+                break;
+        case 3:
+            if (PC->experience >= 8000) {
+                levelup(PC);
+            } else
+                break;
+        case 4:
+            if (PC->experience >= 16000) {
+                levelup(PC);
+            } else
+                break;
+        case 5:
+            if (PC->experience >= 32000) {
+                levelup(PC);
+            } else
+                break;
+        case 6:
+            if (PC->experience >= 64000) {
+                levelup(PC);
+            } else
+                break;
+        case 7:
+            if (PC->experience >= 125000) {
+                levelup(PC);
+            } else
+                break;
+        case 8:
+            if (PC->experience >= 250000) {
+                levelup(PC);
+            } else
+                break;
+        case 9:
+            if (PC->experience >= 500000) {
+                levelup(PC);
+            } else
+                break;
+        default:
+            break;
+    }
+}
+
 
 TCharacter createCharacter() {
     TCharacter ch;
     TCharacter *Pch = &ch;
     rollAttributeScore(Pch);
-    setAttributeLevelModifier(Pch);
+    createAttributeLevelModifier(Pch);
     setAttributeModifier(Pch);
     setAttributeCheckBonus(Pch);
     setHitPoints(Pch);

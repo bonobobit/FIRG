@@ -13,8 +13,8 @@ int roll(int rolls, int die) {
 
 void hitDice(TCharacter *PC) {
     if ((PC->primary[0] == CON) || (PC->primary[1] == CON)) {
-        PC->hitPoints = (roll(1,8) + PC->attributeModifier[CON]);
+        PC->hitPoints += (roll(1,8) + PC->attributeModifier[CON]);
     } else {
-        PC->hitPoints = (roll(1,6) + PC->attributeModifier[CON]);
+        PC->hitPoints += (roll(1,6) + PC->attributeModifier[CON]);
     }
 }
