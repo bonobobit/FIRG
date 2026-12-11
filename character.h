@@ -9,6 +9,7 @@ enum Attributes {STR, DEX, CON, INT, WIS, CHA};
 typedef struct Character {
     // Attributes
     int attributeScore[6];
+    int primary[2];
     int attributeLevelModifier[6];
     int attributeModifier[6];
     int attributeCheckBonus[6];
@@ -17,6 +18,10 @@ typedef struct Character {
     int encumbering_inventory;
     int unencumbering_inventory;
     int level;
+    int arcane_spells_per_day;
+    int used_arcane_spells;
+    int divine_spells_per_day;
+    int used_divine_spells;
 } TCharacter;
 
 const char *Attributes_name(enum Attributes);

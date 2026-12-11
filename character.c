@@ -40,17 +40,19 @@ void setAttributeLevelModifier(TCharacter *PC) {
     PC->level = 1; // to be put into its own function
     // assign primary and secondary attr. modifiers based on level
     printf("Choose primary attributes,\n");
-    printf("STR = %d\n", STR);
-    printf("DEX = %d\n", DEX);
-    printf("CON = %d\n", CON);
-    printf("INT = %d\n", INT);
-    printf("WIS = %d\n", WIS);
-    printf("CHA = %d\n", CHA);
+    printf("STR = %d\n", STR+1);
+    printf("DEX = %d\n", DEX+1);
+    printf("CON = %d\n", CON+1);
+    printf("INT = %d\n", INT+1);
+    printf("WIS = %d\n", WIS+1);
+    printf("CHA = %d\n", CHA+1);
     printf("e.g.: choosing \"1 2\" selects STR & DEX: ");
     int attr1 = 0, attr2 = 0;
     scanf("%d %d", &attr1, &attr2);
+    PC->primary[0] = attr1-1;
+    PC->primary[1] = attr2-1;
     for (int i = STR; i <= CHA; i++) {
-        if (i == (attr1-1) || i == (attr2-1)) {
+        if (i == (PC->primary[0]) || i == (PC->primary[1])) {
             PC->attributeLevelModifier[i] = PC->level;
         } else {
             PC->attributeLevelModifier[i] = (int)((PC->level)/2);
@@ -95,6 +97,8 @@ void setAttributeModifier(TCharacter *PC) {
             case 18:
                 PC->attributeModifier[a] = 3;
                 break;
+            default:
+                printf("Error: attribute modifier value %d not recognized\n", a);
         }
     }
 }
@@ -106,8 +110,8 @@ void setAttributeCheckBonus(TCharacter *PC) {
 }
 
 // todo: contested attribute check
-// critical rolls
-// advantage & disadvantage
+// todo: critical rolls
+// todo: advantage & disadvantage
 bool attributeCheck(TCharacter *PC, char *attribute,  int difficultyClass) {
     int a = Attributes_value(attribute);
     int check_roll = roll(1,20);

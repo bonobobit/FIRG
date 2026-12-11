@@ -9,4 +9,6 @@ add_executable(FIRG
         dice.h
         character.c
         character.h
+        spells.c
+        spells.h
 )
