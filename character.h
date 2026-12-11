@@ -13,6 +13,7 @@ typedef struct Character {
     int attributeLevelModifier[6];
     int attributeModifier[6];
     int attributeCheckBonus[6];
+    int hitPoints;
     int inventory[INV_SIZE];
     int standard_inventory;
     int encumbering_inventory;

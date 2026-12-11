@@ -128,8 +128,9 @@ bool attributeCheck(TCharacter *PC, char *attribute,  int difficultyClass) {
 }
 
 void characterSheet(TCharacter *PC) {
-    printf("Character Sheet\n");
+    printf("**Character Sheet**\n");
     printf("Level = %d\n", PC->level);
+    printf("HP = %d\n", PC->hitPoints);
     for (int a = STR; a <= CHA; a++) {
         printf("%s check bonus = %d = [mod: %d (score: %d)] + [level mod:%d]\n",
             Attributes_name(a), PC->attributeCheckBonus[a], PC->attributeModifier[a],
@@ -143,6 +144,10 @@ void setInventory(TCharacter *PC) {
     PC->unencumbering_inventory = 0;
 }
 
+void setHitPoints(TCharacter *PC) {
+    hitDice(PC);
+}
+
 TCharacter createCharacter() {
     TCharacter ch;
     TCharacter *Pch = &ch;
@@ -150,6 +155,7 @@ TCharacter createCharacter() {
     setAttributeLevelModifier(Pch);
     setAttributeModifier(Pch);
     setAttributeCheckBonus(Pch);
+    setHitPoints(Pch);
     setInventory(Pch);
     return ch;
 }
